@@ -1,0 +1,7 @@
+# The "files" field in package.json is the allowlist; this is a second guard.
+test/
+src/
+scripts/
+.github/
+*.tgz
+.env*

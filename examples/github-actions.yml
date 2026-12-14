@@ -1,0 +1,28 @@
+# .github/workflows/og-images.yml — regenerate an Open Graph image when the copy changes.
+# Add CORMAK_API_KEY as a repository secret. CORMAK_MAX_CREDITS caps each generation and
+# counts as consent, so the job never waits for input.
+name: OG image
+on:
+  workflow_dispatch:
+  push:
+    paths: ['content/og-prompt.txt']
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CORMAK_API_KEY: ${{ secrets.CORMAK_API_KEY }}
+      CORMAK_MAX_CREDITS: '5'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install -g cormak
+      - run: cormak balance
+      - run: cormak generate image --prompt-file content/og-prompt.txt --aspect 16:9 --file public/og.png --json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/og.png && git commit -m "Regenerate OG image" && git push

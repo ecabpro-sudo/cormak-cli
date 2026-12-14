@@ -1,0 +1,74 @@
+{
+  "name": "cormak",
+  "version": "0.1.0",
+  "description": "Official Cormak CLI: AI image, video and 3D generation from the terminal, for developers, AI agents and automation. Paid with Cormak credits.",
+  "keywords": [
+    "ai",
+    "cli",
+    "ai-cli",
+    "image-generation",
+    "video-generation",
+    "3d-generation",
+    "text-to-image",
+    "text-to-video",
+    "text-to-3d",
+    "generative-ai",
+    "ai-agents",
+    "agent-tools",
+    "claude-code",
+    "codex",
+    "cursor",
+    "veo",
+    "seedance",
+    "kling",
+    "meshy",
+    "cormak"
+  ],
+  "homepage": "https://cormak.app/cli",
+  "bugs": {
+    "url": "https://github.com/ecabpro-sudo/cormak-cli/issues",
+    "email": "support@cormak.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecabpro-sudo/cormak-cli.git"
+  },
+  "license": "MIT",
+  "author": "Cormak <support@cormak.app> (https://cormak.app)",
+  "type": "module",
+  "bin": {
+    "cormak": "dist/src/bin.js"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "docs",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "prepublishOnly": "npm test && node scripts/check-pack.mjs",
+    "pack:check": "npm run build && node scripts/check-pack.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
+  }
+}
