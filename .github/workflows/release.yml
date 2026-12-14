@@ -1,14 +1,16 @@
 name: Release
 
 # Publishes to npm when a tag like v0.1.0 is pushed. The tag must match package.json.
-# Needs the repository secret NPM_TOKEN (an npm automation token with publish rights for "cormak").
+# Uses npm Trusted Publishing (OIDC): no npm token is stored anywhere. Configure it once on
+# npmjs.com → package "cormak" → Settings → Trusted Publisher: GitHub Actions,
+# repository ecabpro-sudo/cormak-cli, workflow release.yml, environment npm.
 on:
   push:
     tags: ['v*.*.*']
 
 permissions:
   contents: write
-  id-token: write # npm provenance
+  id-token: write # OIDC for npm Trusted Publishing and provenance
 
 jobs:
   publish:
@@ -18,20 +20,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
+      - name: npm with Trusted Publishing support
+        run: npm install -g npm@latest
       - run: npm ci
       - name: Tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm test
       - run: node scripts/check-pack.mjs
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish unless this version is already on npm
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "cormak@$version" version >/dev/null 2>&1; then
+            echo "cormak@$version is already published; skipping."
+          else
+            npm publish --access public
+          fi
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && exit 0
           notes=$(awk "/^## \\[${GITHUB_REF_NAME#v}\\]/{flag=1;next}/^## \\[/{flag=0}flag" CHANGELOG.md)
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "${notes:-See CHANGELOG.md}"
