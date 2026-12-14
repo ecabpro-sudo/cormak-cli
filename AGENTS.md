@@ -14,7 +14,7 @@ This file tells coding agents (Claude Code, Codex, Cursor, OpenClaw, Aider and o
 ## Setup check
 
 ```bash
-cormak --version                     # installed? (npm install -g cormak)
+cormak --version                     # installed? (npm install -g cormak-cli)
 cormak balance --json                # key works? plan, ai_credits, video_credits
 ```
 

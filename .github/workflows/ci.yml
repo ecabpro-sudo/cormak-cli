@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           npm pack
-          npm install -g ./cormak-*.tgz
+          npm install -g ./cormak-cli-*.tgz
           cormak --version
           cormak help generate > /dev/null
           set +e

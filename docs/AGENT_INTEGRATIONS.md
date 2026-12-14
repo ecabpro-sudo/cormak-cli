@@ -5,7 +5,7 @@ The CLI works in any agent that can run shell commands. Each section shows where
 Common setup for all of them:
 
 ```bash
-npm install -g cormak
+npm install -g cormak-cli
 ```
 
 Create an API key at [app.cormak.app/api](https://app.cormak.app/api) (Pro plan or higher) and choose a per-generation cap. Keep the key out of the repository.
@@ -40,7 +40,7 @@ Create an API key at [app.cormak.app/api](https://app.cormak.app/api) (Pro plan 
 
    ```markdown
    ## Media generation
-   Use the `cormak` CLI for images, video and 3D assets. Follow node_modules/cormak/AGENTS.md
+   Use the `cormak` CLI for images, video and 3D assets. Follow node_modules/cormak-cli/AGENTS.md
    (or https://github.com/ecabpro-sudo/cormak-cli/blob/main/AGENTS.md). Always pass --json.
    Save images to public/images, video to public/video, 3D models to public/models.
    ```
@@ -72,7 +72,7 @@ Codex runs commands in a sandbox. Network access must be allowed for `cormak` to
    ```markdown
    ## Media generation
    Generate images, video and 3D with the `cormak` CLI. Always use --json and --max-credits.
-   Never retry a paid command without reusing its --request-id. Details: node_modules/cormak/AGENTS.md
+   Never retry a paid command without reusing its --request-id. Details: node_modules/cormak-cli/AGENTS.md
    ```
 
 ## Cursor

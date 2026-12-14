@@ -6,7 +6,7 @@ Versions follow [Semantic Versioning](https://semver.org). Exit codes and JSON f
 
 1. Create the public GitHub repository `cormak-cli` and push the contents of this folder to `main`.
 2. Publish the first version by hand from a clean checkout: `npm login`, then `npm ci && npm publish --access public`.
-3. On npmjs.com open the `cormak` package → Settings → Trusted Publisher and add GitHub Actions:
+3. On npmjs.com open the `cormak-cli` package → Settings → Trusted Publisher and add GitHub Actions:
    repository `ecabpro-sudo/cormak-cli`, workflow `release.yml`, environment `npm`. No npm token is needed after that.
 
 ## Release
@@ -26,7 +26,7 @@ Manual publish, if needed: `npm publish --access public` from a clean checkout a
 ## After publishing
 
 ```bash
-npm view cormak version
-npx cormak@latest --version
-npx cormak@latest models --kind 3d
+npm view cormak-cli version
+npx cormak-cli@latest --version
+npx cormak-cli@latest models --kind 3d
 ```

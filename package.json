@@ -1,5 +1,5 @@
 {
-  "name": "cormak",
+  "name": "cormak-cli",
   "version": "0.1.0",
   "description": "Official Cormak CLI: AI image, video and 3D generation from the terminal, for developers, AI agents and automation. Paid with Cormak credits.",
   "keywords": [

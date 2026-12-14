@@ -2,7 +2,7 @@ name: Release
 
 # Publishes to npm when a tag like v0.1.0 is pushed. The tag must match package.json.
 # Uses npm Trusted Publishing (OIDC): no npm token is stored anywhere. Configure it once on
-# npmjs.com → package "cormak" → Settings → Trusted Publisher: GitHub Actions,
+# npmjs.com → package "cormak-cli" → Settings → Trusted Publisher: GitHub Actions,
 # repository ecabpro-sudo/cormak-cli, workflow release.yml, environment npm.
 on:
   push:
@@ -33,8 +33,8 @@ jobs:
       - name: Publish unless this version is already on npm
         run: |
           version=$(node -p "require('./package.json').version")
-          if npm view "cormak@$version" version >/dev/null 2>&1; then
-            echo "cormak@$version is already published; skipping."
+          if npm view "cormak-cli@$version" version >/dev/null 2>&1; then
+            echo "cormak-cli@$version is already published; skipping."
           else
             npm publish --access public
           fi

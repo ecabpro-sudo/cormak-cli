@@ -3,7 +3,7 @@
 **AI image, video and 3D generation from the command line.** One free CLI for Veo, Seedance, Kling, Wan, Hailuo, Runway, Nano Banana, Seedream and Meshy, paid with the credits in your [Cormak](https://cormak.app) account. Built for developers, CI pipelines and AI agents such as Claude Code, Codex and Cursor.
 
 ```bash
-npm install -g cormak
+npm install -g cormak-cli
 cormak login
 cormak generate image "Matte black coffee bag on a marble table, soft daylight"
 ```
@@ -33,11 +33,11 @@ cormak generate image "Matte black coffee bag on a marble table, soft daylight"
 ## Install
 
 ```bash
-npm install -g cormak        # or: pnpm add -g cormak · yarn global add cormak
+npm install -g cormak-cli        # or: pnpm add -g cormak-cli · yarn global add cormak-cli
 cormak --version
 ```
 
-Without installing: `npx cormak models`.
+Without installing: `npx cormak-cli models`.
 
 ## Log in
 
@@ -204,7 +204,7 @@ cormak config unset max-credits
 ## Programmatic use
 
 ```js
-import { CormakClient } from 'cormak';
+import { CormakClient } from 'cormak-cli';
 
 const cormak = new CormakClient({ apiKey: process.env.CORMAK_API_KEY });
 const quote = await cormak.quote({ kind: 'image', prompt: 'A red apple' });
