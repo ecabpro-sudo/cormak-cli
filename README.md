@@ -16,6 +16,8 @@ cormak generate image "Matte black coffee bag on a marble table, soft daylight"
 
 > The CLI is free and open source (MIT). Generations spend Cormak credits. API keys need a Pro, Business or Elite plan; see [pricing](https://cormak.app/pricing).
 
+[Estimate a batch before scripting multiple requests](https://cormak-group.gitlab.io/#budget) in the Cormak API field guide.
+
 ## Contents
 
 - [Install](#install)
