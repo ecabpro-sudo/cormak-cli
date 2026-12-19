@@ -229,6 +229,15 @@ npm run typecheck
 
 Releasing: see [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
+## Official Cormak SDKs
+
+Use a server-side SDK to track generation jobs from your application. Choose the client for your runtime and keep the request ID with your queue record.
+
+| Task | PHP | Python |
+| --- | --- | --- |
+| Video | [PHP guide](https://cormak.app/developers/php-ai-video-generator) · [Source](https://github.com/ecabpro-sudo/cormak-video-php) · [Composer](https://packagist.org/packages/cormak/video) | [Python SDK](https://github.com/ecabpro-sudo/cormak-video) |
+| 3D | [PHP guide](https://cormak.app/developers/php-ai-3d-generator) · [Source](https://github.com/ecabpro-sudo/cormak-3d-php) · [Composer](https://packagist.org/packages/cormak/3d) | [Python SDK](https://github.com/ecabpro-sudo/cormak-3d) |
+
 ## License
 
 MIT © Cormak
